@@ -18,6 +18,9 @@ def ping():
 def getBuffer():
     return "".join([i + "\n" for i in nvim.current.buffer])
 
+@mcp.tool()
+def getCursor():
+    return nvim.current.window.cursor
 
 @mcp.tool()
 def bufferName():
