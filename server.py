@@ -15,6 +15,11 @@ def ping():
     return "running"
 
 @mcp.tool()
+def getBuffer():
+    return "".join([i + "\n" for i in nvim.current.buffer])
+
+
+@mcp.tool()
 def bufferName():
     return nvim.current.buffer.name
 
