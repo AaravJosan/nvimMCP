@@ -7,14 +7,6 @@ nvim = attach('tcp', address="127.0.0.1", port=6666)
 mcp = MCPServer("DEMO")
 
 @mcp.tool()
-def add(a: int, b: int ):
-    return a + b
-
-@mcp.tool()
-def ping():
-    return "running"
-
-@mcp.tool()
 def getBuffer():
     return "".join([i + "\n" for i in nvim.current.buffer])
 
@@ -40,7 +32,7 @@ def current_file() -> str:
 def help():
     return subprocess.run(["nvim" "--api-info"])
 
-@mcp.resource("greeting://{name}")
-def greeting(name: str) -> str:
-    """Greet someone by name."""
-    return f"Hello, {name}!"
+@mcp.tool()
+def addhighlight(hl_group: str, line: int, col_start: int = 0, col_end: int = -1, src_id: int = -1):
+    """ Add a highlight to the buffer"""
+    return nvim.current.buffer.add_highlight(hl_group, line, col_start, col_end, src_id)
